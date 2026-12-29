@@ -1,0 +1,10 @@
+mqtt:
+  host: 192.168.1.86
+  port: 1883
+  base_topic: pace_bms
+  discovery_prefix: homeassistant
+poll_interval: 10
+batteries:
+  - { name: "Battery 1", device: /dev/ttyUSB0, baud: 9600, address: 2 }
+  - { name: "Battery 2", device: /dev/ttyUSB1, baud: 9600, address: 2 }
+  - { name: "Battery 3", device: /dev/ttyUSB2, baud: 9600, address: 2 }

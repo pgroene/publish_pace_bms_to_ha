@@ -1,0 +1,16 @@
+services:
+  pace2mqtt:
+    build: .
+    container_name: pace2mqtt
+    restart: unless-stopped
+    environment:
+      - LOG_LEVEL=INFO
+      # - MQTT_USER=...
+      # - MQTT_PASSWORD=...
+    volumes:
+      - ./config.yml:/config/config.yml:ro
+    # Map each adapter; prefer stable /dev/serial/by-id names (see README)
+    devices:
+      - /dev/ttyUSB0:/dev/ttyUSB0
+      - /dev/ttyUSB1:/dev/ttyUSB1
+      - /dev/ttyUSB2:/dev/ttyUSB2
