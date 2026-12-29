@@ -13,7 +13,10 @@ services:
     devices:
       - source: /dev/serial/by-path/platform-ff580000.usb-usb-0:1:1.0-port0
         target: /dev/serial/by-path/platform-ff580000.usb-usb-0:1:1.0-port0
+        permissions: rwm
       - source: /dev/serial/by-path/platform-xhci-hcd.1.auto-usb-0:1:1.0-port0
         target: /dev/serial/by-path/platform-xhci-hcd.1.auto-usb-0:1:1.0-port0
+        permissions: rwm
       - source: /dev/serial/by-path/platform-ff5d0000.usb-usb-0:1:1.0-port0
         target: /dev/serial/by-path/platform-ff5d0000.usb-usb-0:1:1.0-port0
+        permissions: rwm
