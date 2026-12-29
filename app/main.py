@@ -20,10 +20,20 @@ SENSORS = {
     "remaining_capacity": ("Remaining capacity", "Ah", None, "measurement", "mdi:battery-heart"),
     "total_capacity": ("Total capacity", "Ah", None, "measurement", "mdi:battery"),
     "cycles": ("Cycles", None, None, "total_increasing", "mdi:counter"),
-    "cell_min": ("Cell min voltage", "V", "voltage", "measurement", None),
-    "cell_max": ("Cell max voltage", "V", "voltage", "measurement", None),
-    "cell_delta": ("Cell delta", "V", "voltage", "measurement", None),
+    "cell_min": ("Cell min voltage", "mV", "voltage", "measurement", None),
+    "cell_max": ("Cell max voltage", "mV", "voltage", "measurement", None),
+    "cell_delta": ("Cell delta", "mV", "voltage", "measurement", None),
 }
+
+# Decimals HA should show; without this HA rounds e.g. 3.321 V to "3 V"
+PRECISION = {"voltage": 2, "current": 2, "power": 0, "soc": 1,
+             "remaining_capacity": 2, "total_capacity": 2, "cycles": 0}
+
+MV_KEYS = ("cell_min", "cell_max", "cell_delta")
+
+
+def is_mv(key: str) -> bool:
+    return key in MV_KEYS or key.startswith("cell_")
 
 
 def slug(name: str) -> str:
@@ -52,6 +62,12 @@ def discovery(prefix: str, base: str, name: str, extra: list) -> list:
             cfg["state_class"] = sclass
         if icon:
             cfg["icon"] = icon
+        if is_mv(key):
+            cfg["suggested_display_precision"] = 0
+        elif key in PRECISION:
+            cfg["suggested_display_precision"] = PRECISION[key]
+        elif key.startswith("temp_"):
+            cfg["suggested_display_precision"] = 1
         out.append((f"{prefix}/sensor/{uid}/config", json.dumps(cfg)))
     return out
 
@@ -59,7 +75,7 @@ def discovery(prefix: str, base: str, name: str, extra: list) -> list:
 def extra_sensors(sample: dict) -> list:
     extra = []
     for i in range(len(sample["cell_voltages"])):
-        extra.append((f"cell_{i + 1}", f"Cell {i + 1} voltage", "V", "voltage", "measurement", None))
+        extra.append((f"cell_{i + 1}", f"Cell {i + 1} voltage", "mV", "voltage", "measurement", None))
     for i in range(len(sample["temperatures"])):
         extra.append((f"temp_{i + 1}", f"Temperature {i + 1}", "°C", "temperature", "measurement", None))
     return extra
@@ -71,6 +87,9 @@ def flatten(data: dict) -> dict:
         out[f"cell_{i + 1}"] = v
     for i, v in enumerate(data["temperatures"]):
         out[f"temp_{i + 1}"] = v
+    for k in list(out):
+        if is_mv(k) and out[k] is not None:
+            out[k] = round(out[k] * 1000)
     return out
 
 
