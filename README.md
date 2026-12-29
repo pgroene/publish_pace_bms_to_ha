@@ -16,6 +16,6 @@ Notes:
 - Tests: `python tests/...` functions are plain asserts (`pytest tests`).
 
 ## Dashboard
-`dashboard/pace_bms_view.yaml` is a ready-made HA view (built-in cards only, masonry layout) with, per battery: pack voltage and SOC gauges, min/max cell and delta tiles, current/power/remaining, all 16 cell voltages and a history graph. To add it: open a dashboard -> pencil -> three dots -> Raw configuration editor, and paste the file's contents as a new item under `views:` (keep the indentation).
+`dashboard/pace_bms_dashboard.yaml` is a complete HA dashboard (built-in cards only, masonry layout) with, per battery: pack voltage and SOC gauges, min/max cell and delta tiles, current/power/remaining, all 16 cell voltages and auto-scaling graphs. To use it: Settings -> Dashboards -> Add dashboard (new, empty) -> open it -> pencil -> three dots -> Raw configuration editor, select everything and paste the file's contents. `pace_bms_view.yaml` is the same single view, for pasting under `views:` of an existing dashboard.
 
 It assumes entity IDs like `sensor.pace_bms_battery_1_cell_1_voltage`. If your IDs differ, check Settings -> Entities and search/replace the prefix in the file. Sensors must be enabled first.
