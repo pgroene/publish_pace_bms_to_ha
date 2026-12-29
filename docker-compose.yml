@@ -9,8 +9,8 @@ services:
       # - MQTT_PASSWORD=...
     volumes:
       - ./config.yml:/config/config.yml:ro
-    # Map each adapter; prefer stable /dev/serial/by-id names (see README)
+    # by-path names are tied to the physical USB port (the adapters share one by-id name)
     devices:
-      - /dev/ttyUSB0:/dev/ttyUSB0
-      - /dev/ttyUSB1:/dev/ttyUSB1
-      - /dev/ttyUSB2:/dev/ttyUSB2
+      - /dev/serial/by-path/platform-ff580000.usb-usb-0:1:1.0-port0:/dev/serial/by-path/platform-ff580000.usb-usb-0:1:1.0-port0
+      - /dev/serial/by-path/platform-xhci-hcd.1.auto-usb-0:1:1.0-port0:/dev/serial/by-path/platform-xhci-hcd.1.auto-usb-0:1:1.0-port0
+      - /dev/serial/by-path/platform-ff5d0000.usb-usb-0:1:1.0-port0:/dev/serial/by-path/platform-ff5d0000.usb-usb-0:1:1.0-port0

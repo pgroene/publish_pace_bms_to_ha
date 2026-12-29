@@ -5,6 +5,6 @@ mqtt:
   discovery_prefix: homeassistant
 poll_interval: 10
 batteries:
-  - { name: "Battery 1", device: /dev/ttyUSB0, baud: 9600, address: 2 }
-  - { name: "Battery 2", device: /dev/ttyUSB1, baud: 9600, address: 2 }
-  - { name: "Battery 3", device: /dev/ttyUSB2, baud: 9600, address: 2 }
+  - { name: "Battery 1", device: /dev/serial/by-path/platform-ff580000.usb-usb-0:1:1.0-port0, baud: 9600, address: 2 }
+  - { name: "Battery 2", device: /dev/serial/by-path/platform-xhci-hcd.1.auto-usb-0:1:1.0-port0, baud: 9600, address: 2 }
+  - { name: "Battery 3", device: /dev/serial/by-path/platform-ff5d0000.usb-usb-0:1:1.0-port0, baud: 9600, address: 2 }

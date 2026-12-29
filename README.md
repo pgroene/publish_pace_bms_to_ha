@@ -3,7 +3,7 @@
 Docker container for the Rock64 that polls 3 PACE BMS batteries (RS232 via USB serial adapters, one per battery) every 10 s and publishes to MQTT with Home Assistant auto-discovery. Each battery appears as its own HA device.
 
 ## Setup
-1. Plug in the adapters. Find stable names: `ls -l /dev/serial/by-id/` and use those paths in `config.yml` and in `docker-compose.yml` (`devices:`) instead of `/dev/ttyUSBx`.
+1. Plug in the adapters. Find stable names: `ls -l /dev/serial/by-path/` (cheap CH340 adapters share one by-id name, so by-path is used) and use those paths in `config.yml` and in `docker-compose.yml` (`devices:`) instead of `/dev/ttyUSBx`. The defaults match the Rock64's three USB ports.
 2. Edit `config.yml` (broker defaults to `192.168.1.86:1883`). If Mosquitto requires auth, set `MQTT_USER`/`MQTT_PASSWORD` in `docker-compose.yml`.
 3. Probe one battery first: `docker compose run --rm pace2mqtt python probe.py /dev/ttyUSB0 2`
 4. `docker compose up -d --build` and check `docker compose logs -f`.
