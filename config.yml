@@ -6,5 +6,5 @@ mqtt:
 poll_interval: 10
 batteries:
   - { name: "Battery 1", device: /dev/serial/by-path/platform-ff580000.usb-usb-0:1:1.0-port0, baud: 9600, address: 1 }
-  - { name: "Battery 2", device: /dev/serial/by-path/platform-xhci-hcd.1.auto-usb-0:1:1.0-port0, baud: 9600, address: 1 }
+  - { name: "Battery 2", device: /dev/serial/by-path/platform-xhci-hcd.0.auto-usb-0:1:1.0-port0, baud: 9600, address: 1 }
   - { name: "Battery 3", device: /dev/serial/by-path/platform-ff5d0000.usb-usb-0:1:1.0-port0, baud: 9600, address: 1 }
