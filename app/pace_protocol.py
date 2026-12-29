@@ -65,6 +65,8 @@ def parse_analog(info: bytes) -> dict:
         pos += 6
         pos += 1  # user-defined field count
         total, cycles = struct.unpack_from(">HH", info, pos)
+        pos += 4
+        extra = info[pos:].hex()
     except (IndexError, struct.error) as exc:
         raise ProtocolError(f"short analog payload: {exc}") from exc
 
@@ -83,6 +85,7 @@ def parse_analog(info: bytes) -> dict:
         "cell_max": max(cells) if cells else None,
         "cell_delta": round(max(cells) - min(cells), 3) if cells else None,
         "temperatures": temps,
+        "analog_extra": extra,
     }
 
 

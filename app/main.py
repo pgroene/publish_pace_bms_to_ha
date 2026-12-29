@@ -25,6 +25,7 @@ SENSORS = {
     "cell_delta": ("Cell delta", "mV", "voltage", "measurement", None),
     "alarm_count": ("Active alarms", None, None, "measurement", "mdi:alert-circle-outline"),
     "status_flags": ("Status flags (hex)", None, None, None, "mdi:flag"),
+    "analog_extra": ("Analog extra bytes (hex)", None, None, None, "mdi:flag"),
 }
 
 # Decimals HA should show; without this HA rounds e.g. 3.321 V to "3 V"
@@ -102,9 +103,15 @@ def worker(client, cfg, bat, stop):
     interval = cfg.get("poll_interval", 10)
     published = False
     online = False
+    last_flags = None
     while not stop.is_set():
         try:
             data = reader.read()
+            seen = (data.get("status_flags"), data.get("analog_extra"))
+            if seen != last_flags:
+                log.info("%s: status_flags=%s analog_extra=%s cells_mV=%s", bat["name"], seen[0], seen[1],
+                         [round(v * 1000) for v in data["cell_voltages"]])
+                last_flags = seen
             if not published:
                 for topic, payload in discovery(prefix, base, bat["name"], extra_sensors(data)):
                     client.publish(topic, payload, retain=True)
