@@ -20,19 +20,19 @@ sections:
     - type: gauge
       entity: sensor.pace_bms_battery_1_voltage
       name: Pack voltage
-      min: 44
-      max: 58.4
+      min: 44000
+      max: 58400
       needle: true
       segments:
-      - from: 44
+      - from: 44000
         color: '#db4437'
-      - from: 46.4
+      - from: 46400
         color: '#ffa600'
-      - from: 48
+      - from: 48000
         color: '#43a047'
-      - from: 56
+      - from: 56000
         color: '#ffa600'
-      - from: 57.6
+      - from: 57600
         color: '#db4437'
     - type: gauge
       entity: sensor.pace_bms_battery_1_state_of_charge
@@ -140,19 +140,19 @@ sections:
     - type: gauge
       entity: sensor.pace_bms_battery_2_voltage
       name: Pack voltage
-      min: 44
-      max: 58.4
+      min: 44000
+      max: 58400
       needle: true
       segments:
-      - from: 44
+      - from: 44000
         color: '#db4437'
-      - from: 46.4
+      - from: 46400
         color: '#ffa600'
-      - from: 48
+      - from: 48000
         color: '#43a047'
-      - from: 56
+      - from: 56000
         color: '#ffa600'
-      - from: 57.6
+      - from: 57600
         color: '#db4437'
     - type: gauge
       entity: sensor.pace_bms_battery_2_state_of_charge
@@ -260,19 +260,19 @@ sections:
     - type: gauge
       entity: sensor.pace_bms_battery_3_voltage
       name: Pack voltage
-      min: 44
-      max: 58.4
+      min: 44000
+      max: 58400
       needle: true
       segments:
-      - from: 44
+      - from: 44000
         color: '#db4437'
-      - from: 46.4
+      - from: 46400
         color: '#ffa600'
-      - from: 48
+      - from: 48000
         color: '#43a047'
-      - from: 56
+      - from: 56000
         color: '#ffa600'
-      - from: 57.6
+      - from: 57600
         color: '#db4437'
     - type: gauge
       entity: sensor.pace_bms_battery_3_state_of_charge

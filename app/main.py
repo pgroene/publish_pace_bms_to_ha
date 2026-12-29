@@ -13,7 +13,7 @@ log = logging.getLogger("pace2mqtt")
 
 # key -> (name, unit, device_class, state_class, icon)
 SENSORS = {
-    "voltage": ("Voltage", "V", "voltage", "measurement", None),
+    "voltage": ("Voltage", "mV", "voltage", "measurement", None),
     "current": ("Current", "A", "current", "measurement", None),
     "power": ("Power", "W", "power", "measurement", None),
     "soc": ("State of charge", "%", "battery", "measurement", None),
@@ -26,10 +26,10 @@ SENSORS = {
 }
 
 # Decimals HA should show; without this HA rounds e.g. 3.321 V to "3 V"
-PRECISION = {"voltage": 2, "current": 2, "power": 0, "soc": 1,
+PRECISION = {"current": 2, "power": 0, "soc": 1,
              "remaining_capacity": 2, "total_capacity": 2, "cycles": 0}
 
-MV_KEYS = ("cell_min", "cell_max", "cell_delta")
+MV_KEYS = ("voltage", "cell_min", "cell_max", "cell_delta")
 
 
 def is_mv(key: str) -> bool:
