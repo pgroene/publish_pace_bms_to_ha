@@ -2,7 +2,8 @@ import logging
 
 import serial
 
-from pace_protocol import CID2_ANALOG, ProtocolError, build_frame, parse_analog, parse_frame
+from pace_protocol import (CID2_ALARM, CID2_ANALOG, ProtocolError, build_frame, parse_alarm,
+                          parse_analog, parse_frame)
 
 log = logging.getLogger(__name__)
 
@@ -27,18 +28,26 @@ class BmsReader:
             finally:
                 self._ser = None
 
+    def _query(self, cid2: int) -> bytes:
+        self._ser.reset_input_buffer()
+        self._ser.write(build_frame(self.address, cid2, f"{self.address:02X}"))
+        raw = self._ser.read_until(b"\r")
+        if not raw.endswith(b"\r"):
+            raise ProtocolError("timeout waiting for response")
+        _, rtn, info = parse_frame(raw)
+        if rtn != 0:
+            raise ProtocolError(f"BMS returned error code {rtn:02X}")
+        return info
+
     def read(self) -> dict:
         try:
             self._open()
-            self._ser.reset_input_buffer()
-            self._ser.write(build_frame(self.address, CID2_ANALOG, f"{self.address:02X}"))
-            raw = self._ser.read_until(b"\r")
-            if not raw.endswith(b"\r"):
-                raise ProtocolError("timeout waiting for response")
-            _, rtn, info = parse_frame(raw)
-            if rtn != 0:
-                raise ProtocolError(f"BMS returned error code {rtn:02X}")
-            return parse_analog(info)
+            data = parse_analog(self._query(CID2_ANALOG))
+            try:
+                data.update(parse_alarm(self._query(CID2_ALARM)))
+            except (ProtocolError, IndexError, ValueError) as exc:
+                log.debug("%s: alarm read failed: %s", self.name, exc)
+            return data
         except (serial.SerialException, OSError, ProtocolError, ValueError):
             self.close()
             raise

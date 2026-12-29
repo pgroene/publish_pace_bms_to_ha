@@ -23,6 +23,8 @@ SENSORS = {
     "cell_min": ("Cell min voltage", "mV", "voltage", "measurement", None),
     "cell_max": ("Cell max voltage", "mV", "voltage", "measurement", None),
     "cell_delta": ("Cell delta", "mV", "voltage", "measurement", None),
+    "alarm_count": ("Active alarms", None, None, "measurement", "mdi:alert-circle-outline"),
+    "status_flags": ("Status flags (hex)", None, None, None, "mdi:flag"),
 }
 
 # Decimals HA should show; without this HA rounds e.g. 3.321 V to "3 V"

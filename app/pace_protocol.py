@@ -6,6 +6,7 @@ EOI = "\r"
 VER = 0x25
 CID1 = 0x46
 CID2_ANALOG = 0x42
+CID2_ALARM = 0x44
 
 
 class ProtocolError(Exception):
@@ -82,4 +83,18 @@ def parse_analog(info: bytes) -> dict:
         "cell_max": max(cells) if cells else None,
         "cell_delta": round(max(cells) - min(cells), 3) if cells else None,
         "temperatures": temps,
+    }
+
+
+def parse_alarm(info: bytes) -> dict:
+    """Alarm frame: flag, group, ncells, cell alarms, ntemps, temp alarms,
+    3 current/voltage alarms, then status bytes (meaning is firmware specific)."""
+    ncells = info[2]
+    ntemps = info[3 + ncells]
+    alarm_end = 4 + ncells + ntemps + 3
+    alarms = info[3:3 + ncells] + info[4 + ncells:4 + ncells + ntemps] + info[alarm_end - 3:alarm_end]
+    return {
+        "alarm_count": sum(1 for b in alarms if b),
+        "cell_alarm_flags": [bool(b) for b in info[3:3 + ncells]],
+        "status_flags": info[alarm_end:].hex(),
     }
