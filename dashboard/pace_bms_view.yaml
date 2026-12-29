@@ -13,74 +13,86 @@ sections:
     heading: Battery 1
     heading_style: title
     icon: mdi:battery-high
-  - type: grid
-    columns: 2
-    square: false
-    cards:
-    - type: gauge
-      entity: sensor.pace_bms_battery_1_voltage
-      name: Pack voltage
-      min: 44000
-      max: 58400
-      needle: true
-      segments:
-      - from: 44000
-        color: '#db4437'
-      - from: 46400
-        color: '#ffa600'
-      - from: 48000
-        color: '#43a047'
-      - from: 56000
-        color: '#ffa600'
-      - from: 57600
-        color: '#db4437'
-    - type: gauge
-      entity: sensor.pace_bms_battery_1_state_of_charge
-      name: State of charge
-      min: 0
-      max: 100
-      segments:
-      - from: 0
-        color: '#db4437'
-      - from: 15
-        color: '#ffa600'
-      - from: 30
-        color: '#43a047'
-  - type: grid
-    columns: 3
-    square: false
-    cards:
-    - type: tile
-      entity: sensor.pace_bms_battery_1_cell_min_voltage
-      name: Min cell
-      icon: mdi:arrow-down-bold
-      vertical: true
-    - type: tile
-      entity: sensor.pace_bms_battery_1_cell_max_voltage
-      name: Max cell
-      icon: mdi:arrow-up-bold
-      vertical: true
-    - type: tile
-      entity: sensor.pace_bms_battery_1_cell_delta
-      name: Delta
-      icon: mdi:delta
-      vertical: true
-  - type: grid
-    columns: 3
-    square: false
-    cards:
-    - type: tile
-      entity: sensor.pace_bms_battery_1_current
-      name: Current
-      vertical: true
-    - type: tile
-      entity: sensor.pace_bms_battery_1_power
-      name: Power
-      vertical: true
-    - type: tile
-      entity: sensor.pace_bms_battery_1_remaining_capacity
-      name: Remaining
-      vertical: true
+  - type: gauge
+    entity: sensor.pace_bms_battery_1_voltage
+    name: Pack voltage
+    min: 44000
+    max: 58400
+    needle: true
+    segments:
+    - from: 44000
+      color: '#db4437'
+    - from: 46400
+      color: '#ffa600'
+    - from: 48000
+      color: '#43a047'
+    - from: 56000
+      color: '#ffa600'
+    - from: 57600
+      color: '#db4437'
+    grid_options:
+      columns: 6
+      rows: 3
+  - type: gauge
+    entity: sensor.pace_bms_battery_1_state_of_charge
+    name: State of charge
+    min: 0
+    max: 100
+    segments:
+    - from: 0
+      color: '#db4437'
+    - from: 15
+      color: '#ffa600'
+    - from: 30
+      color: '#43a047'
+    grid_options:
+      columns: 6
+      rows: 3
+  - type: tile
+    entity: sensor.pace_bms_battery_1_cell_min_voltage
+    name: Min cell
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+    icon: mdi:arrow-down-bold
+  - type: tile
+    entity: sensor.pace_bms_battery_1_cell_max_voltage
+    name: Max cell
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+    icon: mdi:arrow-up-bold
+  - type: tile
+    entity: sensor.pace_bms_battery_1_cell_delta
+    name: Delta
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+    icon: mdi:delta
+  - type: tile
+    entity: sensor.pace_bms_battery_1_current
+    name: Current
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+  - type: tile
+    entity: sensor.pace_bms_battery_1_power
+    name: Power
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+  - type: tile
+    entity: sensor.pace_bms_battery_1_remaining_capacity
+    name: Remaining
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
   - type: entities
     title: Cell voltages
     show_header_toggle: false
@@ -117,6 +129,8 @@ sections:
       name: Cell 15
     - entity: sensor.pace_bms_battery_1_cell_16_voltage
       name: Cell 16
+    grid_options:
+      columns: 12
   - type: history-graph
     title: Min / max / delta
     hours_to_show: 24
@@ -127,80 +141,94 @@ sections:
       name: Max
     - entity: sensor.pace_bms_battery_1_cell_delta
       name: Delta
+    grid_options:
+      columns: 12
 - type: grid
   cards:
   - type: heading
     heading: Battery 2
     heading_style: title
     icon: mdi:battery-high
-  - type: grid
-    columns: 2
-    square: false
-    cards:
-    - type: gauge
-      entity: sensor.pace_bms_battery_2_voltage
-      name: Pack voltage
-      min: 44000
-      max: 58400
-      needle: true
-      segments:
-      - from: 44000
-        color: '#db4437'
-      - from: 46400
-        color: '#ffa600'
-      - from: 48000
-        color: '#43a047'
-      - from: 56000
-        color: '#ffa600'
-      - from: 57600
-        color: '#db4437'
-    - type: gauge
-      entity: sensor.pace_bms_battery_2_state_of_charge
-      name: State of charge
-      min: 0
-      max: 100
-      segments:
-      - from: 0
-        color: '#db4437'
-      - from: 15
-        color: '#ffa600'
-      - from: 30
-        color: '#43a047'
-  - type: grid
-    columns: 3
-    square: false
-    cards:
-    - type: tile
-      entity: sensor.pace_bms_battery_2_cell_min_voltage
-      name: Min cell
-      icon: mdi:arrow-down-bold
-      vertical: true
-    - type: tile
-      entity: sensor.pace_bms_battery_2_cell_max_voltage
-      name: Max cell
-      icon: mdi:arrow-up-bold
-      vertical: true
-    - type: tile
-      entity: sensor.pace_bms_battery_2_cell_delta
-      name: Delta
-      icon: mdi:delta
-      vertical: true
-  - type: grid
-    columns: 3
-    square: false
-    cards:
-    - type: tile
-      entity: sensor.pace_bms_battery_2_current
-      name: Current
-      vertical: true
-    - type: tile
-      entity: sensor.pace_bms_battery_2_power
-      name: Power
-      vertical: true
-    - type: tile
-      entity: sensor.pace_bms_battery_2_remaining_capacity
-      name: Remaining
-      vertical: true
+  - type: gauge
+    entity: sensor.pace_bms_battery_2_voltage
+    name: Pack voltage
+    min: 44000
+    max: 58400
+    needle: true
+    segments:
+    - from: 44000
+      color: '#db4437'
+    - from: 46400
+      color: '#ffa600'
+    - from: 48000
+      color: '#43a047'
+    - from: 56000
+      color: '#ffa600'
+    - from: 57600
+      color: '#db4437'
+    grid_options:
+      columns: 6
+      rows: 3
+  - type: gauge
+    entity: sensor.pace_bms_battery_2_state_of_charge
+    name: State of charge
+    min: 0
+    max: 100
+    segments:
+    - from: 0
+      color: '#db4437'
+    - from: 15
+      color: '#ffa600'
+    - from: 30
+      color: '#43a047'
+    grid_options:
+      columns: 6
+      rows: 3
+  - type: tile
+    entity: sensor.pace_bms_battery_2_cell_min_voltage
+    name: Min cell
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+    icon: mdi:arrow-down-bold
+  - type: tile
+    entity: sensor.pace_bms_battery_2_cell_max_voltage
+    name: Max cell
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+    icon: mdi:arrow-up-bold
+  - type: tile
+    entity: sensor.pace_bms_battery_2_cell_delta
+    name: Delta
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+    icon: mdi:delta
+  - type: tile
+    entity: sensor.pace_bms_battery_2_current
+    name: Current
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+  - type: tile
+    entity: sensor.pace_bms_battery_2_power
+    name: Power
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+  - type: tile
+    entity: sensor.pace_bms_battery_2_remaining_capacity
+    name: Remaining
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
   - type: entities
     title: Cell voltages
     show_header_toggle: false
@@ -237,6 +265,8 @@ sections:
       name: Cell 15
     - entity: sensor.pace_bms_battery_2_cell_16_voltage
       name: Cell 16
+    grid_options:
+      columns: 12
   - type: history-graph
     title: Min / max / delta
     hours_to_show: 24
@@ -247,80 +277,94 @@ sections:
       name: Max
     - entity: sensor.pace_bms_battery_2_cell_delta
       name: Delta
+    grid_options:
+      columns: 12
 - type: grid
   cards:
   - type: heading
     heading: Battery 3
     heading_style: title
     icon: mdi:battery-high
-  - type: grid
-    columns: 2
-    square: false
-    cards:
-    - type: gauge
-      entity: sensor.pace_bms_battery_3_voltage
-      name: Pack voltage
-      min: 44000
-      max: 58400
-      needle: true
-      segments:
-      - from: 44000
-        color: '#db4437'
-      - from: 46400
-        color: '#ffa600'
-      - from: 48000
-        color: '#43a047'
-      - from: 56000
-        color: '#ffa600'
-      - from: 57600
-        color: '#db4437'
-    - type: gauge
-      entity: sensor.pace_bms_battery_3_state_of_charge
-      name: State of charge
-      min: 0
-      max: 100
-      segments:
-      - from: 0
-        color: '#db4437'
-      - from: 15
-        color: '#ffa600'
-      - from: 30
-        color: '#43a047'
-  - type: grid
-    columns: 3
-    square: false
-    cards:
-    - type: tile
-      entity: sensor.pace_bms_battery_3_cell_min_voltage
-      name: Min cell
-      icon: mdi:arrow-down-bold
-      vertical: true
-    - type: tile
-      entity: sensor.pace_bms_battery_3_cell_max_voltage
-      name: Max cell
-      icon: mdi:arrow-up-bold
-      vertical: true
-    - type: tile
-      entity: sensor.pace_bms_battery_3_cell_delta
-      name: Delta
-      icon: mdi:delta
-      vertical: true
-  - type: grid
-    columns: 3
-    square: false
-    cards:
-    - type: tile
-      entity: sensor.pace_bms_battery_3_current
-      name: Current
-      vertical: true
-    - type: tile
-      entity: sensor.pace_bms_battery_3_power
-      name: Power
-      vertical: true
-    - type: tile
-      entity: sensor.pace_bms_battery_3_remaining_capacity
-      name: Remaining
-      vertical: true
+  - type: gauge
+    entity: sensor.pace_bms_battery_3_voltage
+    name: Pack voltage
+    min: 44000
+    max: 58400
+    needle: true
+    segments:
+    - from: 44000
+      color: '#db4437'
+    - from: 46400
+      color: '#ffa600'
+    - from: 48000
+      color: '#43a047'
+    - from: 56000
+      color: '#ffa600'
+    - from: 57600
+      color: '#db4437'
+    grid_options:
+      columns: 6
+      rows: 3
+  - type: gauge
+    entity: sensor.pace_bms_battery_3_state_of_charge
+    name: State of charge
+    min: 0
+    max: 100
+    segments:
+    - from: 0
+      color: '#db4437'
+    - from: 15
+      color: '#ffa600'
+    - from: 30
+      color: '#43a047'
+    grid_options:
+      columns: 6
+      rows: 3
+  - type: tile
+    entity: sensor.pace_bms_battery_3_cell_min_voltage
+    name: Min cell
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+    icon: mdi:arrow-down-bold
+  - type: tile
+    entity: sensor.pace_bms_battery_3_cell_max_voltage
+    name: Max cell
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+    icon: mdi:arrow-up-bold
+  - type: tile
+    entity: sensor.pace_bms_battery_3_cell_delta
+    name: Delta
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+    icon: mdi:delta
+  - type: tile
+    entity: sensor.pace_bms_battery_3_current
+    name: Current
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+  - type: tile
+    entity: sensor.pace_bms_battery_3_power
+    name: Power
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
+  - type: tile
+    entity: sensor.pace_bms_battery_3_remaining_capacity
+    name: Remaining
+    vertical: true
+    grid_options:
+      columns: 4
+      rows: 2
   - type: entities
     title: Cell voltages
     show_header_toggle: false
@@ -357,6 +401,8 @@ sections:
       name: Cell 15
     - entity: sensor.pace_bms_battery_3_cell_16_voltage
       name: Cell 16
+    grid_options:
+      columns: 12
   - type: history-graph
     title: Min / max / delta
     hours_to_show: 24
@@ -367,3 +413,5 @@ sections:
       name: Max
     - entity: sensor.pace_bms_battery_3_cell_delta
       name: Delta
+    grid_options:
+      columns: 12
