@@ -1,0 +1,369 @@
+# Home Assistant dashboard view for the three PACE BMS batteries.
+# Add via: dashboard -> edit -> raw configuration editor -> paste under `views:`.
+# Entity IDs assume the default naming: sensor.pace_bms_battery_<n>_<sensor name>.
+title: PACE BMS
+path: pace-bms
+icon: mdi:battery-heart-variant
+type: sections
+max_columns: 3
+sections:
+- type: grid
+  cards:
+  - type: heading
+    heading: Battery 1
+    heading_style: title
+    icon: mdi:battery-high
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+    - type: gauge
+      entity: sensor.pace_bms_battery_1_voltage
+      name: Pack voltage
+      min: 44
+      max: 58.4
+      needle: true
+      segments:
+      - from: 44
+        color: '#db4437'
+      - from: 46.4
+        color: '#ffa600'
+      - from: 48
+        color: '#43a047'
+      - from: 56
+        color: '#ffa600'
+      - from: 57.6
+        color: '#db4437'
+    - type: gauge
+      entity: sensor.pace_bms_battery_1_state_of_charge
+      name: State of charge
+      min: 0
+      max: 100
+      segments:
+      - from: 0
+        color: '#db4437'
+      - from: 15
+        color: '#ffa600'
+      - from: 30
+        color: '#43a047'
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+    - type: tile
+      entity: sensor.pace_bms_battery_1_cell_min_voltage
+      name: Min cell
+      icon: mdi:arrow-down-bold
+      vertical: true
+    - type: tile
+      entity: sensor.pace_bms_battery_1_cell_max_voltage
+      name: Max cell
+      icon: mdi:arrow-up-bold
+      vertical: true
+    - type: tile
+      entity: sensor.pace_bms_battery_1_cell_delta
+      name: Delta
+      icon: mdi:delta
+      vertical: true
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+    - type: tile
+      entity: sensor.pace_bms_battery_1_current
+      name: Current
+      vertical: true
+    - type: tile
+      entity: sensor.pace_bms_battery_1_power
+      name: Power
+      vertical: true
+    - type: tile
+      entity: sensor.pace_bms_battery_1_remaining_capacity
+      name: Remaining
+      vertical: true
+  - type: entities
+    title: Cell voltages
+    show_header_toggle: false
+    entities:
+    - entity: sensor.pace_bms_battery_1_cell_1_voltage
+      name: Cell 1
+    - entity: sensor.pace_bms_battery_1_cell_2_voltage
+      name: Cell 2
+    - entity: sensor.pace_bms_battery_1_cell_3_voltage
+      name: Cell 3
+    - entity: sensor.pace_bms_battery_1_cell_4_voltage
+      name: Cell 4
+    - entity: sensor.pace_bms_battery_1_cell_5_voltage
+      name: Cell 5
+    - entity: sensor.pace_bms_battery_1_cell_6_voltage
+      name: Cell 6
+    - entity: sensor.pace_bms_battery_1_cell_7_voltage
+      name: Cell 7
+    - entity: sensor.pace_bms_battery_1_cell_8_voltage
+      name: Cell 8
+    - entity: sensor.pace_bms_battery_1_cell_9_voltage
+      name: Cell 9
+    - entity: sensor.pace_bms_battery_1_cell_10_voltage
+      name: Cell 10
+    - entity: sensor.pace_bms_battery_1_cell_11_voltage
+      name: Cell 11
+    - entity: sensor.pace_bms_battery_1_cell_12_voltage
+      name: Cell 12
+    - entity: sensor.pace_bms_battery_1_cell_13_voltage
+      name: Cell 13
+    - entity: sensor.pace_bms_battery_1_cell_14_voltage
+      name: Cell 14
+    - entity: sensor.pace_bms_battery_1_cell_15_voltage
+      name: Cell 15
+    - entity: sensor.pace_bms_battery_1_cell_16_voltage
+      name: Cell 16
+  - type: history-graph
+    title: Min / max / delta
+    hours_to_show: 24
+    entities:
+    - entity: sensor.pace_bms_battery_1_cell_min_voltage
+      name: Min
+    - entity: sensor.pace_bms_battery_1_cell_max_voltage
+      name: Max
+    - entity: sensor.pace_bms_battery_1_cell_delta
+      name: Delta
+- type: grid
+  cards:
+  - type: heading
+    heading: Battery 2
+    heading_style: title
+    icon: mdi:battery-high
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+    - type: gauge
+      entity: sensor.pace_bms_battery_2_voltage
+      name: Pack voltage
+      min: 44
+      max: 58.4
+      needle: true
+      segments:
+      - from: 44
+        color: '#db4437'
+      - from: 46.4
+        color: '#ffa600'
+      - from: 48
+        color: '#43a047'
+      - from: 56
+        color: '#ffa600'
+      - from: 57.6
+        color: '#db4437'
+    - type: gauge
+      entity: sensor.pace_bms_battery_2_state_of_charge
+      name: State of charge
+      min: 0
+      max: 100
+      segments:
+      - from: 0
+        color: '#db4437'
+      - from: 15
+        color: '#ffa600'
+      - from: 30
+        color: '#43a047'
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+    - type: tile
+      entity: sensor.pace_bms_battery_2_cell_min_voltage
+      name: Min cell
+      icon: mdi:arrow-down-bold
+      vertical: true
+    - type: tile
+      entity: sensor.pace_bms_battery_2_cell_max_voltage
+      name: Max cell
+      icon: mdi:arrow-up-bold
+      vertical: true
+    - type: tile
+      entity: sensor.pace_bms_battery_2_cell_delta
+      name: Delta
+      icon: mdi:delta
+      vertical: true
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+    - type: tile
+      entity: sensor.pace_bms_battery_2_current
+      name: Current
+      vertical: true
+    - type: tile
+      entity: sensor.pace_bms_battery_2_power
+      name: Power
+      vertical: true
+    - type: tile
+      entity: sensor.pace_bms_battery_2_remaining_capacity
+      name: Remaining
+      vertical: true
+  - type: entities
+    title: Cell voltages
+    show_header_toggle: false
+    entities:
+    - entity: sensor.pace_bms_battery_2_cell_1_voltage
+      name: Cell 1
+    - entity: sensor.pace_bms_battery_2_cell_2_voltage
+      name: Cell 2
+    - entity: sensor.pace_bms_battery_2_cell_3_voltage
+      name: Cell 3
+    - entity: sensor.pace_bms_battery_2_cell_4_voltage
+      name: Cell 4
+    - entity: sensor.pace_bms_battery_2_cell_5_voltage
+      name: Cell 5
+    - entity: sensor.pace_bms_battery_2_cell_6_voltage
+      name: Cell 6
+    - entity: sensor.pace_bms_battery_2_cell_7_voltage
+      name: Cell 7
+    - entity: sensor.pace_bms_battery_2_cell_8_voltage
+      name: Cell 8
+    - entity: sensor.pace_bms_battery_2_cell_9_voltage
+      name: Cell 9
+    - entity: sensor.pace_bms_battery_2_cell_10_voltage
+      name: Cell 10
+    - entity: sensor.pace_bms_battery_2_cell_11_voltage
+      name: Cell 11
+    - entity: sensor.pace_bms_battery_2_cell_12_voltage
+      name: Cell 12
+    - entity: sensor.pace_bms_battery_2_cell_13_voltage
+      name: Cell 13
+    - entity: sensor.pace_bms_battery_2_cell_14_voltage
+      name: Cell 14
+    - entity: sensor.pace_bms_battery_2_cell_15_voltage
+      name: Cell 15
+    - entity: sensor.pace_bms_battery_2_cell_16_voltage
+      name: Cell 16
+  - type: history-graph
+    title: Min / max / delta
+    hours_to_show: 24
+    entities:
+    - entity: sensor.pace_bms_battery_2_cell_min_voltage
+      name: Min
+    - entity: sensor.pace_bms_battery_2_cell_max_voltage
+      name: Max
+    - entity: sensor.pace_bms_battery_2_cell_delta
+      name: Delta
+- type: grid
+  cards:
+  - type: heading
+    heading: Battery 3
+    heading_style: title
+    icon: mdi:battery-high
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+    - type: gauge
+      entity: sensor.pace_bms_battery_3_voltage
+      name: Pack voltage
+      min: 44
+      max: 58.4
+      needle: true
+      segments:
+      - from: 44
+        color: '#db4437'
+      - from: 46.4
+        color: '#ffa600'
+      - from: 48
+        color: '#43a047'
+      - from: 56
+        color: '#ffa600'
+      - from: 57.6
+        color: '#db4437'
+    - type: gauge
+      entity: sensor.pace_bms_battery_3_state_of_charge
+      name: State of charge
+      min: 0
+      max: 100
+      segments:
+      - from: 0
+        color: '#db4437'
+      - from: 15
+        color: '#ffa600'
+      - from: 30
+        color: '#43a047'
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+    - type: tile
+      entity: sensor.pace_bms_battery_3_cell_min_voltage
+      name: Min cell
+      icon: mdi:arrow-down-bold
+      vertical: true
+    - type: tile
+      entity: sensor.pace_bms_battery_3_cell_max_voltage
+      name: Max cell
+      icon: mdi:arrow-up-bold
+      vertical: true
+    - type: tile
+      entity: sensor.pace_bms_battery_3_cell_delta
+      name: Delta
+      icon: mdi:delta
+      vertical: true
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+    - type: tile
+      entity: sensor.pace_bms_battery_3_current
+      name: Current
+      vertical: true
+    - type: tile
+      entity: sensor.pace_bms_battery_3_power
+      name: Power
+      vertical: true
+    - type: tile
+      entity: sensor.pace_bms_battery_3_remaining_capacity
+      name: Remaining
+      vertical: true
+  - type: entities
+    title: Cell voltages
+    show_header_toggle: false
+    entities:
+    - entity: sensor.pace_bms_battery_3_cell_1_voltage
+      name: Cell 1
+    - entity: sensor.pace_bms_battery_3_cell_2_voltage
+      name: Cell 2
+    - entity: sensor.pace_bms_battery_3_cell_3_voltage
+      name: Cell 3
+    - entity: sensor.pace_bms_battery_3_cell_4_voltage
+      name: Cell 4
+    - entity: sensor.pace_bms_battery_3_cell_5_voltage
+      name: Cell 5
+    - entity: sensor.pace_bms_battery_3_cell_6_voltage
+      name: Cell 6
+    - entity: sensor.pace_bms_battery_3_cell_7_voltage
+      name: Cell 7
+    - entity: sensor.pace_bms_battery_3_cell_8_voltage
+      name: Cell 8
+    - entity: sensor.pace_bms_battery_3_cell_9_voltage
+      name: Cell 9
+    - entity: sensor.pace_bms_battery_3_cell_10_voltage
+      name: Cell 10
+    - entity: sensor.pace_bms_battery_3_cell_11_voltage
+      name: Cell 11
+    - entity: sensor.pace_bms_battery_3_cell_12_voltage
+      name: Cell 12
+    - entity: sensor.pace_bms_battery_3_cell_13_voltage
+      name: Cell 13
+    - entity: sensor.pace_bms_battery_3_cell_14_voltage
+      name: Cell 14
+    - entity: sensor.pace_bms_battery_3_cell_15_voltage
+      name: Cell 15
+    - entity: sensor.pace_bms_battery_3_cell_16_voltage
+      name: Cell 16
+  - type: history-graph
+    title: Min / max / delta
+    hours_to_show: 24
+    entities:
+    - entity: sensor.pace_bms_battery_3_cell_min_voltage
+      name: Min
+    - entity: sensor.pace_bms_battery_3_cell_max_voltage
+      name: Max
+    - entity: sensor.pace_bms_battery_3_cell_delta
+      name: Delta

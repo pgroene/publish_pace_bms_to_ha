@@ -14,3 +14,8 @@ Notes:
 - Alarm/status flags are not yet exposed.
 - Topics: `pace_bms/<name>/state`, `pace_bms/<name>/availability`; discovery under `homeassistant/`.
 - Tests: `python tests/...` functions are plain asserts (`pytest tests`).
+
+## Dashboard
+`dashboard/pace_bms_view.yaml` is a ready-made HA view (built-in cards only) with, per battery: pack voltage and SOC gauges, min/max cell and delta tiles, current/power/remaining, all 16 cell voltages and a history graph. To add it: open a dashboard -> pencil -> three dots -> Raw configuration editor, and paste the file's contents as a new item under `views:` (keep the indentation). Requires HA 2024.3+ (sections view).
+
+It assumes entity IDs like `sensor.pace_bms_battery_1_cell_1_voltage`. If your IDs differ, check Settings -> Entities and search/replace the prefix in the file. Sensors must be enabled first.
