@@ -8,7 +8,7 @@ log = logging.getLogger(__name__)
 
 
 class BmsReader:
-    def __init__(self, name: str, device: str, baud: int = 9600, address: int = 2, timeout: float = 2.0):
+    def __init__(self, name: str, device: str, baud: int = 9600, address: int = 1, timeout: float = 2.0):
         self.name = name
         self.device = device
         self.baud = baud

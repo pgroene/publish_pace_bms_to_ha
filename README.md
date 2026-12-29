@@ -5,11 +5,11 @@ Docker container for the Rock64 that polls 3 PACE BMS batteries (RS232 via USB s
 ## Setup
 1. Plug in the adapters. Find stable names: `ls -l /dev/serial/by-path/` (cheap CH340 adapters share one by-id name, so by-path is used) and use those paths in `config.yml` and in `docker-compose.yml` (`devices:`) instead of `/dev/ttyUSBx`. The defaults match the Rock64's three USB ports.
 2. Edit `config.yml` (broker defaults to `192.168.1.86:1883`). If Mosquitto requires auth, set `MQTT_USER`/`MQTT_PASSWORD` in `docker-compose.yml`.
-3. Probe one battery first: `docker compose run --rm pace2mqtt python probe.py /dev/ttyUSB0 2`
+3. Probe one battery first: `docker compose run --rm pace2mqtt python probe.py <device> 1 (or "scan")`
 4. `docker compose up -d --build` and check `docker compose logs -f`.
 
 Notes:
-- Adapters must be USB-RS232 (not RS485). PACE console port is typically 9600 8N1; `address` is usually 2 (adjust if the probe fails).
+- Adapters must be USB-RS232 (not RS485). PACE console port is typically 9600 8N1; `address` is 1 on the tested pack; other addresses return empty (all-zero) frames, so use `probe.py <device> scan` if values are zero.
 - The analog-value layout is implemented from the PACE v25 protocol and unit-tested only on synthetic frames. Verify against real batteries with the probe; cell/temperature counts are auto-detected.
 - Alarm/status flags are not yet exposed.
 - Topics: `pace_bms/<name>/state`, `pace_bms/<name>/availability`; discovery under `homeassistant/`.
